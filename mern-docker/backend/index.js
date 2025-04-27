@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const colors = require("colors");
+const helmet = require("helmet");
 
 dotenv.config();
 colors.enable();
@@ -10,6 +11,7 @@ const Anim = require("./database/anim.model");
 const connect = require("./database/connect");
 
 const app = express();
+app.use(helmet());
 
 app.use(
   cors({
